@@ -490,7 +490,7 @@ jobs:
           build_android() {
             local gradle_root
             haxelib run lime update Project.xml android --app-version="${APP_VERSION}" \
-              -D officialBuild -release -DHXCPP_IGNORE_WARNINGS || return $?
+              -D officialBuild -release -DHXCPP_IGNORE_WARNINGS -DANDROID_ARM64 -DANDROID_ARMV7 || return $?
             gradle_root="$(find export/release -type f -path '*/bin/gradlew' -print -quit)"
             if [[ -z "$gradle_root" ]]; then
               echo "::error::Lime did not generate the Android Gradle wrapper"
@@ -503,7 +503,7 @@ jobs:
             }
             (cd "$gradle_root" && bash ./gradlew :app:help --no-configure-on-demand) || return $?
             haxelib run lime build Project.xml android --app-version="${APP_VERSION}" \
-              -D officialBuild -release -DHXCPP_IGNORE_WARNINGS
+              -D officialBuild -release -DHXCPP_IGNORE_WARNINGS -DANDROID_ARM64 -DANDROID_ARMV7
           }
 
           repository="$MAVEN_CENTRAL_MIRROR"
@@ -604,22 +604,6 @@ jobs:
         with:
           name: android-arm64-v8a-artifact
           path: dist/FNF-PlusEngine-android-arm64-v8a.apk
-          if-no-files-found: error
-          compression-level: 0
-
-      - name: Upload Android x86
-        uses: actions/upload-artifact@v7
-        with:
-          name: android-x86-artifact
-          path: dist/FNF-PlusEngine-android-x86.apk
-          if-no-files-found: error
-          compression-level: 0
-
-      - name: Upload Android x86_64
-        uses: actions/upload-artifact@v7
-        with:
-          name: android-x86_64-artifact
-          path: dist/FNF-PlusEngine-android-x86_64.apk
           if-no-files-found: error
           compression-level: 0
 
